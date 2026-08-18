@@ -4,6 +4,6 @@ import com.fiberhome.pojo.User;
 
 import java.util.List;
 
-public interface UserSevice {
+public interface UserService {
     public List<User> findAll();
 }
