@@ -1,11 +1,9 @@
 package com.fiberhome.service.impl;
 
 import com.fiberhome.dao.UserDao;
-import com.fiberhome.dao.impl.UserDaoImpl;
 import com.fiberhome.pojo.User;
-import com.fiberhome.service.UserSevice;
+import com.fiberhome.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -14,7 +12,7 @@ import java.util.List;
 
 
 @Service
-public class UserServiceImpl implements UserSevice {
+public class UserServiceImpl implements UserService {
 
     @Autowired
     private UserDao userDao;

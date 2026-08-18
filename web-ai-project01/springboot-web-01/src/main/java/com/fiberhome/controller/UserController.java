@@ -2,8 +2,7 @@ package com.fiberhome.controller;
 
 
 import com.fiberhome.pojo.User;
-import com.fiberhome.service.UserSevice;
-import com.fiberhome.service.impl.UserServiceImpl;
+import com.fiberhome.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -13,13 +12,27 @@ import java.util.List;
 @RestController
 public class UserController {
 
+//    @Autowired
+//    private UserSevice userSevice;
+
+//    private final UserSevice userSevice;
+
+//    @Autowired
+//    public UserController(UserSevice userSevice) {
+//        this.userSevice = userSevice;
+//    }
+
+    public UserService userService;
+
     @Autowired
-    private UserSevice userSevice;
+    public void setUserService(UserService userService) {
+        this.userService = userService;
+    }
 
     @RequestMapping("/list")
     public List<User> list() throws Exception {
 
-        List<User> userList = userSevice.findAll();
+        List<User> userList = userService.findAll();
 /*        InputStream in = this.getClass().getClassLoader().getResourceAsStream("user.txt");
         ArrayList<String> lines = IoUtil.readLines(in, StandardCharsets.UTF_8, new ArrayList<>());
 
